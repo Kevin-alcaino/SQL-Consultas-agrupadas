@@ -34,8 +34,12 @@ INSERT INTO INSCRITOS(cantidad, fecha, fuente)
 VALUES ( 99, '2021-01-08', 'Página' );
 
 --1)¿Cuántos registros hay?
+SELECT count(*) FROM INSCRITOS
+
 --2)¿Cuántos inscritos hay en total?
+SELECT sum(cantidad) FROM inscritos;
 --3)¿Cuál o cuáles son los registros de mayor antigüedad?
+SELECT * FROM inscritos WHERE fecha =
 --4)¿Cuántos inscritos hay por día? (Indistintamente de la fuente de inscripción)
 --5)¿Cuántos inscritos hay por fuente?
 --6)¿Qué día se inscribió la mayor cantidad de personas? Y ¿Cuántas personas se
@@ -43,6 +47,7 @@ VALUES ( 99, '2021-01-08', 'Página' );
 --7)¿Qué día se inscribieron la mayor cantidad de personas utilizando el blog? ¿Cuántas
 --personas fueron?(si hay más de un registro con el máximo de personas, considera
 --solo el primero)
+SELECT fecha, cantidad FROM inscritos WHERE fuente = 'Blog' ORDEN BY cantidad DESC LIMIT 1;
 --8)¿Cuál es el promedio de personas inscritas por día? Toma en consideración que la
 --base de datos tiene un registro de 8 días, es decir, se obtendrán 8 promedios.
 --9)¿Qué días se inscribieron más de 50 personas?
