@@ -53,10 +53,10 @@ SELECT fecha, sum(cantidad) FROM inscritos GROUP BY fecha ORDER BY sum(cantidad)
 SELECT fecha, cantidad FROM inscritos WHERE fuente = 'Blog' ORDEN BY cantidad DESC LIMIT 1;
 --8)¿Cuál es el promedio de personas inscritas por día? Toma en consideración que la
 --base de datos tiene un registro de 8 días, es decir, se obtendrán 8 promedios.
-SELECT fecha, sum(cantidad), avg(cantidad) FROM inscrito GROUP BY fecha;
+SELECT fecha, sum(cantidad), avg(cantidad) FROM inscritos GROUP BY fecha;
 --9)¿Qué días se inscribieron más de 50 personas?
 SELECT fecha FROM inscritos GROUP BY fecha HAVING sum(cantidad) > 50;
 --10)¿Cuál es el promedio por día de personas inscritas?
 --Considerando sólo calcular desde el tercer día.
-SELECT fecha, avg(cantidad) FROM inscrito WHERE fecha >= '2021-01-03'  GROUP BY fecha;
+SELECT fecha, avg(cantidad) FROM inscritos WHERE fecha >= '2021-01-03'  GROUP BY fecha;
 
